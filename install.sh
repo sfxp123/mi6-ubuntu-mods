@@ -45,6 +45,12 @@ systemctl daemon-reload
 systemctl enable mi6-graphical.service battery-guard.service kern-live.service power-live.service
 systemctl disable sunshine.service >/dev/null 2>&1 || true
 systemctl enable mi6-network-screen-key.service 2>/dev/null || true
+# 省电/稳定：禁用高功耗后台服务（不需要可自行重新 enable）
+systemctl disable --now dsh-web.service docker.service containerd.service docker.socket \
+    lxc.service lxc-monitord.service lxcfs.service istoreos-host-net.service >/dev/null 2>&1 || true
+if [ -f /var/lib/lxc/istoreos/config ]; then
+    sed -i 's/^lxc.start.auto *=.*/lxc.start.auto = 0/' /var/lib/lxc/istoreos/config
+fi
 
 echo "==> 自启动项"
 install -d -o "$USER_NAME" -g "$USER_NAME" "$USER_HOME/.config/autostart"

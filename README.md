@@ -141,6 +141,24 @@ Qualcomm Venus 硬件编码器要求**宽度是 128 的整数倍**，否则会�
 6. **boot 镜像**：本仓库不包含设备专属 boot.img，请用 `tools/mkboot.py` 基于本机 `/dev/disk/by-partlabel/boot` 与 `/boot/initrd.img-*` 自行打包/备份。
 7. **内核改动**：见 `docs/kernel-notes.md`，需在对应内核源码中合入后重新编译。
 
+
+## 供电与稳定性（重要）
+
+本机实测踩过的坑：**电脑 USB 口只有 500mA**，而开机时后台服务（`dsh-web` 的 node、`dockerd`、`containerd`、istoreos LXC 里的 `linkease/quickstart/clash`）瞬时功耗会超过 500mA，导致电池反向放电、电压从 3.8V 跌到 3.5V 触发欠压复位，表现为「开机 1~2 分钟自己重启、桌面出不来」。
+
+建议：
+- 使用 **5V/2A 充电头**，不要用电脑 USB 口充电；
+- 关闭用不到的后台服务（`install.sh` 默认会禁用它们）：
+
+```bash
+sudo systemctl disable --now dsh-web.service docker.service containerd.service \
+    docker.socket lxc.service lxc-monitord.service lxcfs.service istoreos-host-net.service
+sudo sed -i 's/^lxc.start.auto *=.*/lxc.start.auto = 0/' /var/lib/lxc/istoreos/config
+```
+
+- 屏幕亮度默认 1200/4095（约 29%），可在快捷面板调节；电量低时尽量关屏充电。
+- 可用 `cat /sys/class/power_supply/bms/{capacity,voltage_now,current_now,status}` 查看电池状态，`current_now` 为正表示在充电。
+
 ## License
 
 MIT
