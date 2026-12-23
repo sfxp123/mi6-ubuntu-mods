@@ -11,13 +11,13 @@ while [ $i -lt 30 ]; do
 done
 
 # 先回到基准状态，避免 RRSetScreenSize 冲突
-xrandr --output DSI-1 --rotate left --scale 1x1 --fb 1920x1080 >/dev/null 2>&1
+xrandr --output DSI-1 --rotate right --scale 1x1 --fb 1920x1080 >/dev/null 2>&1
 sleep 1
-if ! xrandr --output DSI-1 --rotate left --scale 0.6666x0.6666 --fb 1280x720 >/dev/null 2>&1; then
+if ! xrandr --output DSI-1 --rotate right --scale 0.6666x0.6666 --fb 1280x720 >/dev/null 2>&1; then
     sleep 1
-    xrandr --output DSI-1 --rotate left --scale 0.6666x0.6666 --fb 1280x720 >/dev/null 2>&1
+    xrandr --output DSI-1 --rotate right --scale 0.6666x0.6666 --fb 1280x720 >/dev/null 2>&1
 fi
 
 ID=$(xinput list | awk '/Synaptics S3330/ {match($0,/id=[0-9]+/); print substr($0,RSTART+3,RLENGTH-3); exit}')
-[ -n "$ID" ] && xinput set-prop "$ID" "Coordinate Transformation Matrix" 0 1 0 -1 0 1 0 0 1
+[ -n "$ID" ] && xinput set-prop "$ID" "Coordinate Transformation Matrix" 0 -1 1 1 0 0 0 0 1
 exit 0
