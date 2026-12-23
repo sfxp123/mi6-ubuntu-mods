@@ -70,11 +70,11 @@ if [ -f /etc/gdm3/custom.conf ]; then
     sed -i 's/^#\?WaylandEnable=.*/WaylandEnable=false/' /etc/gdm3/custom.conf
     sed -i 's/^#\?AutomaticLoginEnable=.*/AutomaticLoginEnable=true/' /etc/gdm3/custom.conf
     sed -i "s/^#\?AutomaticLogin=.*/AutomaticLogin=$USER_NAME/" /etc/gdm3/custom.conf
-    sed -i 's/^#\?DefaultSession=.*/DefaultSession=lxqt.desktop/' /etc/gdm3/custom.conf
+    sed -i 's/^#\?DefaultSession=.*/DefaultSession=ubuntu.desktop/' /etc/gdm3/custom.conf
     grep -q '^WaylandEnable=' /etc/gdm3/custom.conf || sed -i '/^\[daemon\]/a WaylandEnable=false' /etc/gdm3/custom.conf
 fi
 if [ -f "/var/lib/AccountsService/users/$USER_NAME" ]; then
-    sed -i 's/^Session=.*/Session=lxqt/; s/^XSession=.*/XSession=lxqt/' "/var/lib/AccountsService/users/$USER_NAME"
+    sed -i 's/^Session=.*/Session=ubuntu/; s/^XSession=.*/XSession=ubuntu/' "/var/lib/AccountsService/users/$USER_NAME"
 fi
 
 echo "==> 完成！建议执行 sudo reboot 重启验证。"

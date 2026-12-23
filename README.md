@@ -4,6 +4,8 @@
 
 > 设备：Xiaomi Mi 6 (sagit, msm8998) · Ubuntu 22.04.5 LTS arm64 · 内核 `6.0.0-mi6-suspend1`
 > 用户：`sagit`（uid 1000）· 显示：DSI-1 1080x1920@60Hz 面板
+>
+> 当前稳定形态：**恢复 Ubuntu 原版 GNOME 桌面（ubuntu 会话），原始竖屏 1080x1920，不旋转不缩放**。MIUI 外壳与横屏脚本保留在仓库中但已停用（自启动 `Hidden=true`）；如需重新启用可参考下文。
 
 ![home](docs/screenshots/home.png)
 
@@ -126,7 +128,7 @@ Qualcomm Venus 硬件编码器要求**宽度是 128 的整数倍**，否则会�
 - **顶部状态栏**：点击或从顶部向下滑 → 快捷面板；点面板外空白处收起
 - **右侧悬浮按钮组**（上→下）：虚拟键盘 / 主页（圆圈）/ 多任务；可整体上下拖动
 - **底部白色手势条**：单击回桌面，双击关闭当前应用
-- **电源键**：短按关闭/点亮屏幕（通过 `bl_power`，X 与 Sunshine 不受影响）
+- **电源键**：短按关闭/点亮屏幕（通过 X11 DPMS `xset dpms force off/on`，X 与 Sunshine 不受影响；服务不能设 `PrivateTmp=yes`，否则看不到 `/tmp/.X11-unix/X0`）
 - **音量键**：音量加 / 音量减 / 静音
 - **多任务页**：点卡片切回应用，点卡片右上角 ✕ 关闭该应用，右上角「全部关闭」
 - **虚拟键盘**：点悬浮组顶部键盘按钮弹出/收起；切回桌面或进入多任务会自动收起
@@ -140,6 +142,7 @@ Qualcomm Venus 硬件编码器要求**宽度是 128 的整数倍**，否则会�
 5. **电量**：设备较老，建议使用 5V/2A 充电头；电脑 USB 口只有 0.5A，充电很慢。
 6. **boot 镜像**：本仓库不包含设备专属 boot.img，请用 `tools/mkboot.py` 基于本机 `/dev/disk/by-partlabel/boot` 与 `/boot/initrd.img-*` 自行打包/备份。
 7. **内核改动**：见 `docs/kernel-notes.md`，需在对应内核源码中合入后重新编译。
+8. **DSI 停帧/黑屏注意**：命令模式 DSI + 60Hz 补丁下，`xrandr --output DSI-1 --off/--auto` 或写 `bl_power` 开关背光偶发导致面板停帧（X 正常、画面冻结或黑屏）；此时普通 `reboot` 不一定复位，需完全 `poweroff` 后再开机。启动脚本已避免 `--off/--auto`，电源键改用 DPMS。
 
 
 ## 供电与稳定性（重要）

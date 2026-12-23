@@ -15,7 +15,7 @@ def screen_off():
 
 
 def set_blank(value):
-    """关屏/亮屏：优先用 X11 DPMS；亮屏时重新初始化一次面板，避免背光亮但黑屏"""
+    """关屏/亮屏：使用 X11 DPMS，由内核 DSI 驱动负责面板的关/开"""
     if Path('/tmp/.X11-unix/X0').exists():
         cmd = ['runuser', '-u', 'sagit', '--', 'env',
                'DISPLAY=:0',
@@ -23,9 +23,6 @@ def set_blank(value):
                'XDG_RUNTIME_DIR=/run/user/1000',
                'xset', 'dpms', 'force', 'off' if value else 'on']
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
-        if not value:
-            subprocess.run(['runuser', '-u', 'sagit', '--', 'sh', '/home/sagit/bin-landscape.sh'],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15)
         print(json.dumps({'short_power_press': True, 'requested_blank': bool(value),
                           'mode': 'dpms', 'returncode': result.returncode,
                           'error': result.stderr.strip() or None}), flush=True)

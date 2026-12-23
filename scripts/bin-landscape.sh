@@ -10,12 +10,7 @@ while [ $i -lt 30 ]; do
     sleep 1
 done
 
-# 强制重新初始化面板，避免开机后背光亮但黑屏
-xrandr --output DSI-1 --off >/dev/null 2>&1
-sleep 1
-xrandr --output DSI-1 --auto --rotate right >/dev/null 2>&1
-sleep 1
-
+# 注意：不要用 xrandr --off/--auto 重新初始化面板，命令模式 DSI 在该流程后会偶发停帧
 # 先回到基准状态，避免 RRSetScreenSize 冲突
 xrandr --output DSI-1 --rotate right --scale 1x1 --fb 1920x1080 >/dev/null 2>&1
 sleep 1

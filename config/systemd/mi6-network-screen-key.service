@@ -13,7 +13,6 @@ NoNewPrivileges=yes
 # User-session clients need their normal writable runtime/dconf cache.
 # Keep system configuration read-only without remounting user-session paths.
 ProtectSystem=full
-PrivateTmp=yes
 
 [Install]
 WantedBy=multi-user.target

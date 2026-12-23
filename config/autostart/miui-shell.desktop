@@ -3,5 +3,6 @@ Type=Application
 Name=MIUI Shell
 Exec=sh -c "sleep 2; exec /usr/bin/python3 /home/sagit/.local/lib/mi6-mobile-ui/shell/miui_shell.py"
 OnlyShowIn=LXQt;
+Hidden=true
 X-GNOME-Autostart-enabled=true
 NoDisplay=true
