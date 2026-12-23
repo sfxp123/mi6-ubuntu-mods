@@ -15,10 +15,22 @@ def screen_off():
 
 
 def set_blank(value):
-    """直接控制面板供电：bl_power=4 关屏，0 开屏"""
-    Path('/sys/class/backlight/backlight/bl_power').write_text('4' if value else '0')
-    print(json.dumps({'short_power_press': True, 'requested_blank': bool(value),
-                      'bl_power': Path('/sys/class/backlight/backlight/bl_power').read_text().strip()}), flush=True)
+    """关屏/亮屏：优先用 X11 DPMS，避免 bl_power 单独开关导致背光亮但无画面"""
+    if Path('/tmp/.X11-unix/X0').exists():
+        cmd = ['runuser', '-u', 'sagit', '--', 'env',
+               'DISPLAY=:0',
+               'XAUTHORITY=/run/user/1000/gdm/Xauthority',
+               'XDG_RUNTIME_DIR=/run/user/1000',
+               'xset', 'dpms', 'force', 'off' if value else 'on']
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
+        print(json.dumps({'short_power_press': True, 'requested_blank': bool(value),
+                          'mode': 'dpms', 'returncode': result.returncode,
+                          'error': result.stderr.strip() or None}), flush=True)
+    else:
+        Path('/sys/class/backlight/backlight/bl_power').write_text('4' if value else '0')
+        print(json.dumps({'short_power_press': True, 'requested_blank': bool(value),
+                          'mode': 'bl_power',
+                          'bl_power': Path('/sys/class/backlight/backlight/bl_power').read_text().strip()}), flush=True)
 
 
 def main():
