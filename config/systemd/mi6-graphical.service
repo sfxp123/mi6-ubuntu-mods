@@ -1,0 +1,12 @@
+[Unit]
+Description=Start GDM graphical login on multi-user target (delayed)
+After=systemd-user-sessions.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c "sleep 30; /bin/systemctl --no-block start gdm"
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

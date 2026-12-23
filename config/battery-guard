@@ -1,0 +1,6 @@
+# 旁路供电：电池在 LOW~HIGH 之间循环
+LOW=70
+HIGH=90
+# 温度保护（0.1℃ 单位）
+TEMP_STOP=450
+TEMP_RESUME=430

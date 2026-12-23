@@ -1,0 +1,28 @@
+<!-- 合并到 ~/.config/openbox/rc.xml 的 <applications> 与 <keyboard> 中 -->
+<!-- <applications> 末尾追加： -->
+  <application type="normal">
+    <decor>no</decor>
+  </application>
+  <application title="Keyboard">
+    <decor>no</decor>
+    <position force="yes"><x>0</x><y>432</y></position>
+    <layer>above</layer>
+    <skip_taskbar>yes</skip_taskbar>
+  </application>
+
+<!-- <keyboard> 末尾追加： -->
+  <keybind key="XF86AudioRaiseVolume">
+    <action name="Execute">
+      <command>sh -c "XDG_RUNTIME_DIR=/run/user/1000 pactl set-sink-volume @DEFAULT_SINK@ +5%"</command>
+    </action>
+  </keybind>
+  <keybind key="XF86AudioLowerVolume">
+    <action name="Execute">
+      <command>sh -c "XDG_RUNTIME_DIR=/run/user/1000 pactl set-sink-volume @DEFAULT_SINK@ -5%"</command>
+    </action>
+  </keybind>
+  <keybind key="XF86AudioMute">
+    <action name="Execute">
+      <command>sh -c "XDG_RUNTIME_DIR=/run/user/1000 pactl set-sink-mute @DEFAULT_SINK@ toggle"</command>
+    </action>
+  </keybind>

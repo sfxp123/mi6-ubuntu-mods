@@ -1,0 +1,7 @@
+#!/bin/sh
+# 设置屏幕亮度，参数 1-4095
+MAX=$(cat /sys/class/backlight/backlight/max_brightness 2>/dev/null || echo 4095)
+V=${1:-1800}
+[ "$V" -lt 1 ] && V=1
+[ "$V" -gt "$MAX" ] && V=$MAX
+echo "$V" > /sys/class/backlight/backlight/brightness

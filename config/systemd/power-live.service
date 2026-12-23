@@ -1,0 +1,8 @@
+[Unit]
+Description=Power telemetry to file
+After=local-fs.target
+[Service]
+ExecStart=/usr/local/sbin/power-live.sh
+Restart=always
+[Install]
+WantedBy=multi-user.target

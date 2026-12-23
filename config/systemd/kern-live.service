@@ -1,0 +1,8 @@
+[Unit]
+Description=Kernel log to file
+After=local-fs.target
+[Service]
+ExecStart=/usr/local/sbin/kern-live.sh
+Restart=always
+[Install]
+WantedBy=multi-user.target

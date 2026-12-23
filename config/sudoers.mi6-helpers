@@ -1,0 +1,1 @@
+sagit ALL=(root) NOPASSWD: /usr/local/sbin/mi6-brightness, /usr/sbin/rfkill, /usr/bin/pactl

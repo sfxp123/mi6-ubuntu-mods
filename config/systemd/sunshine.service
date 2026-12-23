@@ -1,0 +1,24 @@
+[Unit]
+Description=Sunshine game streaming host
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sagit
+Group=sagit
+Environment=HOME=/home/sagit
+Environment=SUNSHINE_NO_TRAY=1
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/run/user/1000/gdm/Xauthority
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStartPre=/usr/bin/timeout 60 /bin/sh -c "while [ ! -S /tmp/.X11-unix/X0 ]; do sleep 1; done"
+TimeoutStartSec=300
+ExecStartPre=/bin/sh -c 'cp -f /home/sagit/.config/sunshine/sunshine.log /home/sagit/sunshine-prev.log 2>/dev/null; date > /home/sagit/sunshine-prev.date; uptime >> /home/sagit/sunshine-prev.date; true'
+ExecStartPre=/bin/sleep 25
+ExecStart=/usr/bin/sunshine /home/sagit/.config/sunshine/sunshine.conf
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

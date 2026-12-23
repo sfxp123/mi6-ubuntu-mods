@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Mi6 fixed display orientation
+Exec=/home/sagit/bin-landscape.sh
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

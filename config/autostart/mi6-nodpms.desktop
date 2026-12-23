@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=Disable DPMS
+Exec=/home/sagit/bin-nodpms.sh
